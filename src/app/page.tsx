@@ -55,7 +55,7 @@ export default function Home() {
       <nav aria-label="실버 아카이브 핵심 도구 바로가기" className="mt-7" >
         <h2 className="mb-3 text-lg font-semibold text-gold">빠른 공략 도구</h2>
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
-          {[
+          {([
             ["/characters/", "캐릭터 도감", "육성·장비 비교"],
             ["/teams/recommend/", "파티 추천", "보유 캐릭터 기준"],
             ["/tools/damage/", "피해량 계산", "버프·내성 분석"],
