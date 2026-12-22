@@ -89,6 +89,8 @@ export default async function Page({ params }: P) {
         </div>
       </div>
 
+      <aside aria-label="캐릭터 공략 빠른 이동" className="card mt-8 p-4 sm:p-5"><h2 className="mb-3 text-lg font-semibold text-gold">캐릭터 육성 빠른 이동</h2><div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">{[["skills","스킬 강화"],["motives","전용 동기"],["gear","장비 세팅"],["teams","추천 파티"],["rotation","전투 사이클"]].map(([id,label]) => <a key={id} href={`#${id}`} className="flex min-h-11 items-center justify-center rounded border border-line bg-panel px-3 py-2 text-center text-sm hover:border-gold hover:text-gold">{label}</a>)}</div><p className="mt-3 text-xs text-muted">추천은 투자 수준과 보유 장비에 따라 달라질 수 있으며, 자료의 검증 상태를 함께 확인하세요.</p></aside>
+
       <Section title="한눈에 보는 평가" id="overview">
         <p className="max-w-3xl text-lg">{c.verdict}</p>
         <div className="mt-5 grid gap-6 md:grid-cols-2">
