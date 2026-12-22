@@ -62,7 +62,7 @@ export default function Home() {
             ["/tools/gacha/", "뽑기 계산", "확률·천장 확인"],
             ["/map/", "탐험 지도", "수집 진행도"],
             ["/guides/", "초보자 공략", "성장·전투 가이드"],
-          ].map(([href, title, desc]) => (
+          ] as const).map(([href, title, desc]) => (
             <li key={href}><Link href={href} className="card group flex min-h-28 flex-col justify-center gap-1 p-4 hover:border-gold focus-visible:outline-gold">
               <span className="font-semibold text-text group-hover:text-gold">{title}</span>
               <span className="text-xs text-muted">{desc}</span>
