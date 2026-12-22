@@ -20,7 +20,9 @@ export interface GachaRule {
   ceiling: number | null;
   pity: number;
   consolidated: number | null;
-  consolidatedNote: string | null;
+  /** 이 뽑기로 얻을 수 있는 목표 개수 상한 */
+  maxTarget: number;
+  crystalsPerDraw: number;
   target: string;
   sources: string[];
 }
@@ -28,11 +30,11 @@ export interface GachaRule {
 export const CRYSTALS_PER_DRAW = 160;
 
 export const gachaRules: Record<GachaKind, GachaRule> = {
-  "limited-character": { kind: "limited-character", label: "한정 캐릭터 (공연)", ticket: "판별 탄환", base: 0.004, softStart: 66, ceiling: 0.3, pity: 100, consolidated: 0.014, consolidatedNote: null, target: "픽업 5성 캐릭터", sources: ["official-letter-376", "ruliweb-letter", "spb-gacha"] },
-  "limited-motive": { kind: "limited-motive", label: "한정 동기 (독백)", ticket: "추리 탄환", base: 0.004, softStart: 66, ceiling: 0.144, pity: 80, consolidated: 0.015, consolidatedNote: null, target: "픽업 5성 동기", sources: ["official-furnace", "official-letter-376", "spmeta-gacha"] },
-  "standard-character": { kind: "standard-character", label: "상설 캐릭터", ticket: "재연의 탄환", base: 0.008, softStart: 66, ceiling: 0.358, pity: 80, consolidated: 0.018, consolidatedNote: "종합 확률 1.8%는 상설 독백 공지 값입니다. 규칙이 같은 상설 공연에도 적용했습니다.", target: "상설 5성 캐릭터 1명", sources: ["official-letter-376", "spmeta-gacha"] },
-  "standard-motive": { kind: "standard-motive", label: "상설 동기", ticket: "재연의 탄환", base: 0.008, softStart: 66, ceiling: 0.358, pity: 80, consolidated: 0.018, consolidatedNote: null, target: "상설 5성 동기 1개", sources: ["official-standard-monologue", "spmeta-gacha"] },
-  beginner: { kind: "beginner", label: "초보자 공연", ticket: "재연의 탄환", base: null, softStart: null, ceiling: null, pity: 50, consolidated: null, consolidatedNote: null, target: "상설 5성 캐릭터 1명", sources: ["jkn-reroll", "spmeta-gacha"] },
+  "limited-character": { kind: "limited-character", label: "한정 캐릭터 (공연)", ticket: "판별 탄환", base: 0.004, softStart: 66, ceiling: 0.3, pity: 100, consolidated: 0.014, maxTarget: 10, crystalsPerDraw: 160, target: "픽업 5성 캐릭터", sources: ["official-ant-revenge-rules", "official-letter-376"] },
+  "limited-motive": { kind: "limited-motive", label: "한정 동기 (독백)", ticket: "추리 탄환", base: 0.004, softStart: 66, ceiling: 0.144, pity: 80, consolidated: 0.015, maxTarget: 10, crystalsPerDraw: 160, target: "픽업 5성 동기", sources: ["official-furnace-rules", "official-letter-376"] },
+  "standard-character": { kind: "standard-character", label: "상설 캐릭터", ticket: "재연의 탄환", base: 0.008, softStart: 66, ceiling: 0.358, pity: 80, consolidated: 0.018, maxTarget: 10, crystalsPerDraw: 160, target: "상설 5성 캐릭터 1명", sources: ["official-standard-repertoire", "official-letter-376"] },
+  "standard-motive": { kind: "standard-motive", label: "상설 동기", ticket: "재연의 탄환", base: 0.008, softStart: 66, ceiling: 0.358, pity: 80, consolidated: 0.018, maxTarget: 10, crystalsPerDraw: 160, target: "상설 5성 동기 1개", sources: ["official-standard-monologue", "official-letter-376"] },
+  beginner: { kind: "beginner", label: "초보자 (데뷔 공연)", ticket: "재연의 탄환", base: 0.008, softStart: null, ceiling: null, pity: 50, consolidated: 0.024, maxTarget: 1, crystalsPerDraw: 128, target: "상설 5성 캐릭터 1명", sources: ["official-debut"] },
 };
 
 function buildRates(rule: GachaRule, exponent: number, curve: Curve): number[] {
@@ -106,7 +108,7 @@ export function validateGachaInput({ kind, pity, draws, target }: GachaInput): s
   if (!rule) return "뽑기 종류가 올바르지 않습니다.";
   if (!Number.isInteger(pity) || pity < 0 || pity >= rule.pity) return `누적 횟수는 0~${rule.pity - 1} 사이의 정수여야 합니다.`;
   if (!Number.isInteger(draws) || draws < 0 || draws > MAX_DRAWS) return `뽑기 횟수는 0~${MAX_DRAWS} 사이의 정수여야 합니다.`;
-  if (!Number.isInteger(target) || target < 1 || target > MAX_TARGET) return `목표 개수는 1~${MAX_TARGET} 사이의 정수여야 합니다.`;
+  if (!Number.isInteger(target) || target < 1 || target > rule.maxTarget) return rule.maxTarget === 1 ? "이 뽑기의 목표 개수는 1개만 가능합니다." : `목표 개수는 1~${rule.maxTarget} 사이의 정수여야 합니다.`;
   return null;
 }
 

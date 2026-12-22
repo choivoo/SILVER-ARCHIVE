@@ -27,7 +27,7 @@ function BannerCard({ b }: { b: Banner }) {
       {b.rateUp4.length > 0 && <><p className="mt-3 text-sm text-silver">4성 확률 UP</p><ul className="mt-1 flex flex-wrap gap-x-5 gap-y-2">{b.rateUp4.map((id) => <li key={id}><MiniCharacter id={id} sub="4성" /></li>)}</ul></>}
       {b.featuredMotives.length > 0 && <ul className="mt-4 space-y-1">{b.featuredMotives.map((id) => <li key={id}><Link href={`/motives/${id}/`} className="link">{motiveName(motiveById.get(id)!)}</Link> <span className="text-sm text-muted">{motiveById.get(id)!.rarity}성</span></li>)}</ul>}
       {b.note && <p className="mt-4 text-sm text-text/85">{b.note}</p>}
-      <p className="mt-3 text-sm text-muted">{rule.pity}회 확정{rule.base !== null && ` · 기본 ${pct(rule.base)}`}{rule.consolidated !== null && rule.consolidatedNote === null && ` · 종합 ${pct(rule.consolidated)}`}</p>
+      <p className="mt-3 text-sm text-muted">{rule.pity}회 확정{rule.base !== null && ` · 기본 ${pct(rule.base)}`}{rule.consolidated !== null && ` · 종합 ${pct(rule.consolidated)}`}</p>
       <div className="mt-auto pt-3">{b.officialUrl && <a href={b.officialUrl} target="_blank" rel="noreferrer noopener" className="link inline-flex min-h-11 items-center gap-1 text-sm">공식 공지<ExternalLink size={13} aria-label="새 창" /></a>}<EvidenceNote evidence={b.evidence} /></div>
     </article>
   );

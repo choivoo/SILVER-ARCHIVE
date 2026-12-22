@@ -10,7 +10,20 @@ const rows: Row[] = [
   ["official-furnace", "「그녀의 마음, 용광로」 기간 한정 독백 안내", "실버 팰리스 공식 X (KO)", "https://x.com/SilverPalace_KO/status/2131577282019942704", "official"],
   ["official-manual-1", "탐정 실전 매뉴얼 1", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=222", "official"],
   ["official-standard-monologue", "상설 독백 안내 (5성 동기 목록)", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=178", "official"],
-  ["official-letter-376", "실버 스튜디오의 편지 (12월 19일)", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/en-us/newsDetail?id=376", "official"],
+  ["official-letter-376", "스튜디오 편지 (12월 19일)", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/en-us/newsDetail?id=376", "official"],
+  ["official-ant-revenge-rules", "[개막 규칙 설명] 개미의 복수", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=172", "official"],
+  ["official-furnace-rules", "[개막 규칙 설명] 그녀의 마음, 용광로", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=174", "official"],
+  ["official-standard-repertoire", "[개막 규칙 설명] 막이 내린 뒤 (상설 공연)", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=176", "official"],
+  ["official-debut", "[개막 규칙 설명] 새로운 막의 시작 (데뷔 공연)", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=180", "official"],
+  ["official-letter-ko", "스튜디오 편지 (국문)", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=378", "official"],
+  ["official-stabiliser", "안정제 특별 보급", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=342", "official"],
+  ["official-welcome", "탐정님께 드리는 환영 선물", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=318", "official"],
+  ["official-manual-2", "탐정 실전 매뉴얼 2", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=238", "official"],
+  ["official-starlight", "별을 줍는 밤 보상 규칙", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=186", "official"],
+  ["official-warrant", "「탐정의 지령」 안내", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=282", "official"],
+  ["official-faq", "정식 출시 FAQ", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=246", "official"],
+  ["official-combat-edition", "〈만물 연구〉 전투편 (테스트 버전)", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=95", "official"],
+  ["official-fan-guide", "라이브 방송 및 2차 창작 가이드", "실버 팰리스 공식 홈페이지", "https://silverpalace.elementagames.com/ko-kr/newsDetail?id=87", "official"],
   ["ruliweb-letter", "실버 팰리스 스튜디오 편지 전재", "루리웹", "https://bbs.ruliweb.com/news/board/320108/read/2298736", "community"],
   ["gamey-letter", "출시 초기 불편 사과…뽑기 보상 확대 및 개선안 발표", "게임와이", "https://www.gamey.kr/news/articleView.html?idxno=3020472", "press"],
   ["gamey-tier", "'실버 팰리스' 등급(티어표)...리세마라 1티어는 누구?", "게임와이", "https://www.gamey.kr/news/articleView.html?idxno=3020407", "press"],
@@ -84,9 +97,12 @@ const rows: Row[] = [
   ["froggy-dailies", "Daily / weekly checklist", "FroGGy (X)", "https://x.com/FroGGyNTE/status/2132994505011761587", "community"],
 ];
 
+/** 원문을 직접 읽은 곳. 나머지는 검색 결과 발췌로만 확인했다. */
+const directHosts = ["silverpalace.elementagames.com"];
+
 export const sources: Source[] = rows.map(([id, title, publisher, url, type]) => ({
   id, title, publisher, url, type,
-  access: "excerpt",
+  access: directHosts.includes(new URL(url).host) ? "direct" : "excerpt",
   checkedAt: CHECKED_AT,
   gameVersion: GAME_VERSION,
 }));

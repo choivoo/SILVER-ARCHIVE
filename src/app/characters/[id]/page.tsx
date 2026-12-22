@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: P) {
 const investLabel: Record<InvestmentTier, string> = { f2p: "무과금", low: "저투자", mid: "중투자", high: "고투자" };
 const depLabel = { low: "낮음", medium: "보통", high: "높음", unknown: "데이터 부족" };
 const difLabel = { easy: "쉬움", normal: "보통", hard: "어려움", unknown: "데이터 부족" };
-const slotLabel = { basic: "기본·차지 공격", skill: "스킬", ultimate: "필살기", assault: "기습기", passive: "패시브", psyche: "천성" };
+const slotLabel = { basic: "기본·차지 공격", skill: "스킬", ultimate: "필살기", assault: "기습기", passive: "패시브", psyche: "자질" };
 
 function RotationSteps({ rotation: r }: { rotation: Rotation }) {
   return (

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { calculateGacha, expectedPerCycle, gachaRules, maxDrawsFor, planDraws, rateTable, rerollEstimate, simulate, validateGachaInput, type GachaKind } from "@/lib/gacha";
 
-const kinds = (Object.keys(gachaRules) as GachaKind[]).filter((k) => gachaRules[k].base !== null);
+const kinds = (Object.keys(gachaRules) as GachaKind[]).filter((k) => gachaRules[k].softStart !== null);
 describe("확률표", () => {
   it.each(kinds)("%s: 공개 값과 종합 확률에 맞는다", (k) => {
     const r = gachaRules[k], t = rateTable(k);
@@ -64,4 +64,9 @@ describe("시뮬레이터", () => {
 describe("재화·리세마라", () => {
   it("160개당 1회, 나머지 보존", () => { expect(planDraws({ crystals: 159, tickets: 0, expectedCrystals: 0, expectedTickets: 0, purchasedCrystals: 0 })).toEqual({ total: 0, fromCrystals: 0, leftover: 159 }); expect(planDraws({ crystals: 100, tickets: 3, expectedCrystals: 60, expectedTickets: 2, purchasedCrystals: 170 })).toEqual({ total: 7, fromCrystals: 2, leftover: 10 }); });
   it("성공률 0과 100%", () => { expect(rerollEstimate({ kind: "limited-character", draws: 0, minutesPerRun: 30 }).expectedMinutes).toBe(Infinity); const r = rerollEstimate({ kind: "limited-character", draws: 100, minutesPerRun: 30 }); expect(r.expectedMinutes).toBeCloseTo(30, 6); expect(r.runsFor90).toBe(1); });
+  it("초보자 공연은 공개된 값만 담고 목표를 1개로 제한한다", () => {
+    const r = gachaRules.beginner;
+    expect([r.base, r.consolidated, r.softStart, r.pity, r.crystalsPerDraw * r.pity]).toEqual([0.008, 0.024, null, 50, 6400]);
+    expect(validateGachaInput({ kind: "beginner", pity: 0, draws: 50, target: 2 })).toContain("1개만");
+  });
 });

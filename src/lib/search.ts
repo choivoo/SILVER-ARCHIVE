@@ -10,7 +10,7 @@ export type SearchKind = "캐릭터" | "동기" | "공략" | "파티" | "보스"
 export interface SearchItem { kind: SearchKind; title: string; sub: string; href: string; keys: string }
 
 const tools: [string, string, string][] = [
-  ["뽑기 계산기", "/tools/gacha/", "가챠 확률 천장 픽업"], ["뽑기 시뮬레이터", "/tools/simulator/", "가챠 모의"], ["재화 계획", "/tools/planner/", "반응 결정 탄환"], ["리세마라 계산기", "/tools/reroll/", "리세 시간"],
+  ["뽑기 계산기", "/tools/gacha/", "가챠 확률 천장 픽업"], ["뽑기 시뮬레이터", "/tools/simulator/", "가챠 모의"], ["재화 계획", "/tools/planner/", "리액터 결정 탄환"], ["리세마라 계산기", "/tools/reroll/", "리세 시간"],
   ["피해량 계산기", "/tools/damage/", "DPS DPR 데미지 딜"], ["육성 계산기", "/tools/upgrade/", "레벨 경험치 온스 돌파"], ["빌드 공유", "/tools/build/", "세팅"], ["숙제 체크리스트", "/checklist/", "일일 주간"], ["파티 빌더", "/teams/builder/", "편성 조합"],
   ["파티 추천", "/teams/recommend/", "자동 편성"], ["사이클 편집기", "/combat/rotations/", "로테이션 타임라인"], ["탐험 지도", "/map/", "월드맵 금고 퍼즐"], ["티어표", "/tier-list/", "순위 등급"], ["픽업 일정", "/banners/", "배너 가챠"], ["내 계정", "/dashboard/", "보유 북마크 목표"],
 ];

@@ -8,7 +8,7 @@ const stat = (hp: number, atk: number, def: number, evidence: Evidence) => ({ le
 const kaidenOnly = ev("unverified", ["kaiden-stats"], "단일 자료 수치입니다. 같은 자료가 다른 캐릭터에서 타 자료와 충돌하므로 게임 내 확인이 필요합니다.");
 const sk = (slot: Skill["slot"], name: string | null, description: string, evidence: Evidence): Skill => ({ slot, name, description, evidence });
 const inv = (f2p: string, low: string, mid: string, high: string): Record<InvestmentTier, string> => ({ f2p, low, mid, high });
-const psyche = "천성(중복 돌파)의 단계별 가치는 확인된 자료가 부족합니다. 투자 전에 게임 내 효과 문구를 확인하세요.";
+const psyche = "자질(중복 돌파)의 단계별 가치는 확인된 자료가 부족합니다. 투자 전에 게임 내 효과 문구를 확인하세요.";
 
 type Fam = "claw" | "maid" | "chain";
 const fam: Record<Fam, [string, string[]]> = {
@@ -323,11 +323,11 @@ export const characters: Character[] = [
     summary: "탐정과 같은 중력 속성이라 공명 게이지를 함께 채우는 생존 담당.",
     verdict: "탐정 파티에서는 반필수로 평가됩니다.",
     stats: stat(5670, 262, 692, kaidenOnly),
-    skills: [sk("psyche", "Tactical Idleness (천성 2단계)", "팀 공격력 +10%. 먼저 노릴 만한 돌파입니다.", build(["spb-builds", "game8-implements"]))], skillPriority: null,
+    skills: [sk("psyche", "Tactical Idleness (자질 2단계)", "팀 공격력 +10%. 먼저 노릴 만한 돌파입니다.", build(["spb-builds", "game8-implements"]))], skillPriority: null,
     motives: { best: [{ id: "stray-dogs", reason: "한국 공략에서 추천하는 4성" }], budget: [{ id: "heart-rate", reason: "생존 담당용 4성" }], evidence: build(["begchi-motives"]) },
     equipment: { sets: [{ id: "retainers-code", reason: "보호막으로 팀 공격력 증가" }, { id: "born-with-a-silver-spoon", reason: "대안" }], epiphanies: ["Farewell, Chivalrous Age", "다이아몬드 목걸이"], statPriority: ["필살기 충전 효율", "방어력%"], evidence: ev("verified", ["spb-builds", "game8-implements"]) },
-    strengths: ["탐정과 속성 일치", "천성 2단계에서 팀 공격력 지원"], weaknesses: ["천성이 낮으면 지원력이 줄어듦"],
-    matchups: null, investment: inv("탐정을 쓴다면 육성합니다.", "신하 세트를 맞춥니다.", "천성 2단계를 노립니다.", psyche),
+    strengths: ["탐정과 속성 일치", "자질 2단계에서 팀 공격력 지원"], weaknesses: ["자질이 낮으면 지원력이 줄어듦"],
+    matchups: null, investment: inv("탐정을 쓴다면 육성합니다.", "신하 세트를 맞춥니다.", "자질 2단계를 노립니다.", psyche),
     motiveDependency: "low", difficulty: "easy",
     teammates: [{ id: "detective", reason: "중력 공명" }, { id: "susan", reason: "중력 지원" }], breakMaterials: null, evidence: rosterEv,
   },

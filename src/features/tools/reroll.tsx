@@ -18,7 +18,7 @@ export function RerollCalculator() {
     <>
       <div className="grid gap-8 md:grid-cols-2">
         <div className="space-y-4">
-          <SelectField label="노리는 대상" value={kind} onChange={setKind} options={kindOptions.filter((o) => gachaRules[o.value].base !== null)} />
+          <SelectField label="노리는 대상" value={kind} onChange={setKind} options={kindOptions.filter((o) => gachaRules[o.value].softStart !== null)} />
           <NumberField label="한 계정에서 할 수 있는 뽑기" unit="회" value={draws} onChange={setDraws} min={1} max={300} hint="기본값 38회는 국내 매체 한 곳의 자료입니다. 실제로 받은 횟수를 넣으세요." />
           <NumberField label="한 번에 걸리는 시간" unit="분" value={min} onChange={setMin} min={1} max={600} hint="자료마다 26분에서 40분 사이입니다." />
           <NumberField label="쓸 수 있는 시간" unit="시간" value={budget} onChange={setBudget} min={1} max={200} />

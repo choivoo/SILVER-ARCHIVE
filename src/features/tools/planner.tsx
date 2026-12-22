@@ -27,16 +27,16 @@ export function ResourcePlanner() {
   const rule = gachaRules[kind];
   const p = Math.min(pity, rule.pity - 1);
   const max = maxDrawsFor(kind, p, target);
-  const prob = rule.base === null ? null : calculateGacha({ kind, pity: p, draws: Math.min(plan.total, MAX_DRAWS), target }).probability;
+  const prob = rule.softStart === null ? null : calculateGacha({ kind, pity: p, draws: Math.min(plan.total, MAX_DRAWS), target }).probability;
   const set = (k: "crystals" | "tickets") => (v: number) => update((d) => ({ resources: { ...d.resources, [k]: v } }));
   if (!mounted) return <div className="skeleton h-96" aria-label="불러오는 중" />;
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
       <div>
         <h2 className="mb-4 text-2xl font-semibold">가진 재화</h2>
-        <div className="grid gap-4 xs:grid-cols-2"><NumberField label="반응 결정" value={r.crystals} onChange={set("crystals")} max={100000000} hint="입력하면 자동 저장됩니다." /><NumberField label="이 뽑기에 쓸 수 있는 탄환" value={r.tickets} onChange={set("tickets")} max={10000} hint={`${rule.label}은 ${rule.ticket}을 씁니다.`} /></div>
+        <div className="grid gap-4 xs:grid-cols-2"><NumberField label="리액터 결정" value={r.crystals} onChange={set("crystals")} max={100000000} hint="입력하면 자동 저장됩니다." /><NumberField label="이 뽑기에 쓸 수 있는 탄환" value={r.tickets} onChange={set("tickets")} max={10000} hint={`${rule.label}은 ${rule.ticket}을 씁니다.`} /></div>
         <Section title="앞으로 받을 재화" id="income"><div className="grid gap-4 xs:grid-cols-2"><NumberField label="기간" unit="일" value={days} onChange={setDays} max={365} /><NumberField label="하루 평균 획득 결정" value={daily} onChange={setDaily} max={100000} hint="공식 일일 총량을 확인하지 못했습니다. 며칠간 받은 양의 평균을 넣으세요." /><NumberField label="이벤트·업데이트 보상 결정" value={once} onChange={setOnce} max={10000000} /><NumberField label="받을 탄환" value={tickets} onChange={setTickets} max={10000} /><NumberField label="구매할 결정 (선택)" value={buy} onChange={setBuy} max={100000000} hint="없이도 계산됩니다. 과금 전후를 비교할 때만 넣으세요." /></div></Section>
-        <Section title="목표" id="goal"><div className="grid gap-4 xs:grid-cols-3"><SelectField label="뽑기 종류" value={kind} onChange={(k) => { setKind(k); setPity(0); }} options={kindOptions} /><NumberField key={kind} label="현재 누적" value={p} onChange={setPity} max={rule.pity - 1} /><NumberField label="목표 개수" value={target} onChange={setTarget} min={1} max={10} /></div></Section>
+        <Section title="목표" id="goal"><div className="grid gap-4 xs:grid-cols-3"><SelectField label="뽑기 종류" value={kind} onChange={(k) => { setKind(k); setPity(0); }} options={kindOptions.filter((o) => gachaRules[o.value].softStart !== null)} /><NumberField key={kind} label="현재 누적" value={p} onChange={setPity} max={rule.pity - 1} /><NumberField label="목표 개수" value={target} onChange={setTarget} min={1} max={10} /></div></Section>
       </div>
       <aside className="card h-fit p-5 lg:sticky lg:top-24" aria-live="polite">
         <p className="text-muted">예상 뽑기 횟수</p><p className="text-5xl font-semibold tabular-nums text-gold" data-testid="plan-total">{num(plan.total)}회</p>

@@ -7,7 +7,7 @@ import { CRYSTALS_PER_DRAW, gachaRules, simulate, type GachaKind } from "@/lib/g
 import { cn, num, pct } from "@/lib/utils";
 import { kindOptions } from "./gacha";
 
-const options = kindOptions.filter((o) => gachaRules[o.value].base !== null);
+const options = kindOptions.filter((o) => gachaRules[o.value].softStart !== null);
 export function GachaSimulator() {
   const [kind, setKind] = useState<GachaKind>("limited-character");
   const [draws, setDraws] = useState(100);

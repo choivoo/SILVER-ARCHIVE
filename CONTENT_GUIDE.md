@@ -31,4 +31,4 @@
 
 ## 공식 공지 확인
 
-`npm run check:official`은 등록된 공식 페이지가 바뀌었는지 비교해 `reports/official-check.md`를 만듭니다. 사이트 데이터는 자동으로 바꾸지 않습니다. 사람이 원문을 읽고 직접 수정합니다.
+`npm run check:official`은 등록된 공식 페이지가 바뀌었는지 비교해 `reports/official-check.md`를 만듭니다. 사이트 데이터는 자동으로 바꾸지 않습니다. 사람이 원문을 읽고 직접 수정합니다. 출처에 없는 새 공지 목록도 함께 적습니다. 프록시 뒤에서는 `NODE_USE_ENV_PROXY=1 npm run check:official`로 실행합니다.

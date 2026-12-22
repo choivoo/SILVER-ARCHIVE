@@ -12,6 +12,10 @@ const four = (id: string, nameKo: string | null, nameEn: string | null, identity
   m({ id, nameKo, nameEn, rarity: 4, identity, evidence: ev("community", sources), ...extra });
 
 const std = "상설 독백 · 5성 동기 선택권";
+const std4 = "모든 독백의 4성 목록 (상설 독백 포함)";
+const three = "모든 공연·독백의 3성 목록";
+const listNote = "이름·등급·획득처는 공식 목록, 클래스와 효과는 커뮤니티 자료입니다.";
+const onlyName = "이름·등급·획득처만 공식 목록으로 확인했습니다. 클래스와 효과는 확인 중입니다.";
 const dbNote = "비공식 데이터베이스 수치입니다. 게임 내 문구와 대조하세요.";
 
 export const motives: Motive[] = [
@@ -28,10 +32,7 @@ export const motives: Motive[] = [
   m({
     id: "bloodbath", nameKo: null, nameEn: "The Bloodbath Mystery", rarity: 5, identity: "saviour", signatureOf: "red-rose", category: "limited", availability: "upcoming",
     acquisition: "붉은 장미 픽업과 같은 기간의 한정 독백 (2027-01-04 예정)",
-    effects: [
-      { label: "공격력", value: "+24%", rank: null, evidence: ev("unverified", ["spinfo-motives"], "출시 전 정보") },
-      { label: "스킬 사용 시 팀 연소 피해", value: "+7%, 40초, 최대 2중첩", rank: null, evidence: ev("unverified", ["spinfo-motives"], "출시 전 정보") },
-    ],
+    effects: [],
     guide: { synergy: "붉은 장미의 버프가 공격력에 비례하므로 공격력 증가가 팀 지원으로 이어집니다.", efficiency: "출시 전이라 비교 자료가 없습니다.", pullAdvice: "공개 후 실제 수치를 확인하고 결정하세요.", assumptions: "출시 전 데이터가 그대로 적용된다는 가정입니다." },
     evidence: ev("community", ["icy-banners", "spinfo-motives"]),
   }),
@@ -84,26 +85,29 @@ export const motives: Motive[] = [
   }),
   m({ id: "little-mermaid", nameKo: null, nameEn: "The Little Mermaid Mystery", rarity: 5, evidence: ev("unverified", ["prydwen-chars"], "코델리아 대안으로 한 자료에만 등장합니다.") }),
   four("office", "사무실 수수께끼", "The Office Mystery", "outlaw", ["official-furnace", "gmtreks-4star"], { acquisition: "신데렐라 동기 픽업 확률 UP", evidence: ev("official", ["official-furnace"], "픽업 대상 여부는 공식, 추천은 커뮤니티 자료입니다.") }),
-  four("false-sincerity", "거짓된 진심의 수수께끼", null, "witness", ["official-furnace", "begchi-standard"], { acquisition: "신데렐라 동기 픽업 확률 UP", evidence: ev("official", ["official-furnace"]) }),
-  four("heart-rate", "심박수의 수수께끼", "The Heart Rate Mystery", null, ["official-furnace", "icy-morgane"], { acquisition: "신데렐라 동기 픽업 확률 UP" }),
-  four("curiosity", null, "The Curiosity Mystery", "hero", ["gmtreks-motives", "mobalytics-motives"], { signatureOf: "alf", effects: [{ label: "공격력", value: "+14% → +28%", rank: "1→5단계", evidence: ev("community", ["gmtreks-motives"], dbNote) }] }),
-  four("mind-palace", null, "The Mind Palace Mystery", "saviour", ["gmtreks-motives"], { effects: [{ label: "공격력", value: "+14% → +28%", rank: "1→5단계", evidence: ev("community", ["gmtreks-motives"], dbNote) }] }),
-  four("flashbulb", "플래시의 수수께끼", "The Flashbulb Mystery", null, ["mobalytics-motives", "begchi-motives"], { signatureOf: "grimm", effects: [{ label: "필살기 충전 효율", value: "+42%", rank: "5단계", evidence: ev("community", ["icy-morgane"], dbNote) }] }),
-  four("silent-rain", "침묵의 비 수수께끼", "The Silent Rain Mystery", null, ["mobalytics-motives", "begchi-motives"], { signatureOf: "susan", effects: [{ label: "공격력", value: "+21%", rank: null, evidence: ev("community", ["spcalc-susan"], dbNote) }, { label: "끌어당길 때 팀 중력 피해", value: "중첩 증가 (수치 확인 중)", rank: null, evidence: ev("community", ["spcalc-susan"]) }] }),
-  four("undying-flesh", "불멸의 육신 수수께끼", "The Undying Flesh Mystery", null, ["gametoc-cinderella", "hako-motives"]),
-  four("adolescence", null, "The Adolescence Mystery", null, ["prydwen-chars", "spb-builds"]),
-  four("would-be-adult", null, "The Would-Be Adult Mystery", null, ["mobalytics-motives", "spb-builds"]),
-  four("ivory-tower", null, "The Ivory Tower Mystery", null, ["mobalytics-motives", "game8-motives"]),
-  four("formalism", null, "The Formalism Mystery", null, ["mobalytics-motives", "spb-builds"]),
-  four("stolen-silver", null, "The Stolen Silver Mystery", null, ["spb-builds", "game8-rex"]),
-  four("stray-dogs", "들개 팸 수수께끼", null, null, ["begchi-motives"]),
+  four("false-sincerity", "거짓된 진심의 수수께끼", "The Duplicity Mystery", "witness", ["official-furnace", "begchi-standard"], { acquisition: "신데렐라 동기 픽업 확률 UP", evidence: ev("official", ["official-furnace"]) }),
+  four("heart-rate", "심박수의 수수께끼", "The Heart Rate Mystery", null, ["official-furnace", "icy-morgane"], { acquisition: "신데렐라 동기 픽업 확률 UP", evidence: ev("official", ["official-furnace-rules", "icy-morgane"], listNote) }),
+  four("curiosity", "탐구의 수수께끼", "The Curiosity Mystery", "hero", ["gmtreks-motives", "mobalytics-motives"], { signatureOf: "alf", effects: [{ label: "공격력", value: "+14% → +28%", rank: "1→5단계", evidence: ev("community", ["gmtreks-motives"], dbNote) }], acquisition: std4, evidence: ev("official", ["official-standard-monologue", "gmtreks-motives", "mobalytics-motives"], listNote) }),
+  four("mind-palace", null, "The Mind Palace Mystery", "saviour", ["gmtreks-motives"], { effects: [{ label: "공격력", value: "+14% → +28%", rank: "1→5단계", evidence: ev("community", ["gmtreks-motives"], dbNote) }], evidence: ev("community", ["gmtreks-motives"], "공식 뽑기 목록에는 없는 이름입니다. 다른 경로로 얻거나 번역이 다를 수 있습니다.") }),
+  four("flashbulb", "플래시의 수수께끼", "The Flashbulb Mystery", null, ["mobalytics-motives", "begchi-motives"], { signatureOf: "grimm", effects: [{ label: "필살기 충전 효율", value: "+42%", rank: "5단계", evidence: ev("community", ["icy-morgane"], dbNote) }], acquisition: std4, evidence: ev("official", ["official-standard-monologue", "mobalytics-motives", "begchi-motives"], listNote) }),
+  four("silent-rain", "침묵의 비 수수께끼", "The Silent Rain Mystery", null, ["mobalytics-motives", "begchi-motives"], { signatureOf: "susan", effects: [{ label: "공격력", value: "+21%", rank: null, evidence: ev("community", ["spcalc-susan"], dbNote) }, { label: "끌어당길 때 팀 중력 피해", value: "중첩 증가 (수치 확인 중)", rank: null, evidence: ev("community", ["spcalc-susan"]) }], acquisition: std4, evidence: ev("official", ["official-standard-monologue", "mobalytics-motives", "begchi-motives"], listNote) }),
+  four("undying-flesh", "불멸의 육신 수수께끼", "The Undying Flesh Mystery", null, ["gametoc-cinderella", "hako-motives"], { evidence: ev("community", ["gametoc-cinderella", "hako-motives"], "공식 뽑기 목록에는 없는 이름입니다. 다른 경로로 얻거나 번역이 다를 수 있습니다.") }),
+  four("adolescence", "사춘기 수수께끼", "The Adolescence Mystery", null, ["prydwen-chars", "spb-builds"], { acquisition: std4, evidence: ev("official", ["official-standard-monologue", "prydwen-chars", "spb-builds"], listNote) }),
+  four("would-be-adult", "꼬마 어른 수수께끼", "The Would-Be Adult Mystery", null, ["mobalytics-motives", "spb-builds"], { acquisition: std4, evidence: ev("official", ["official-standard-monologue", "mobalytics-motives", "spb-builds"], listNote) }),
+  four("ivory-tower", "상아탑 수수께끼", "The Ivory Tower Mystery", null, ["mobalytics-motives", "game8-motives"], { acquisition: std4, evidence: ev("official", ["official-standard-monologue", "mobalytics-motives", "game8-motives"], listNote) }),
+  four("formalism", "형식주의 수수께끼", "The Formalism Mystery", null, ["mobalytics-motives", "spb-builds"], { acquisition: std4, evidence: ev("official", ["official-standard-monologue", "mobalytics-motives", "spb-builds"], listNote) }),
+  four("stolen-silver", null, "The Stolen Silver Mystery", null, ["spb-builds", "game8-rex"], { evidence: ev("community", ["spb-builds", "game8-rex"], "공식 뽑기 목록에는 없는 이름입니다. 다른 경로로 얻거나 번역이 다를 수 있습니다.") }),
+  four("stray-dogs", "들개 팸 수수께끼", null, null, ["begchi-motives"], { acquisition: std4, evidence: ev("official", ["official-standard-monologue", "begchi-motives"], listNote) }),
   four("insight", "통찰의 수수께끼", null, null, ["begchi-motives"], { evidence: ev("unverified", ["begchi-motives"], "알프용으로 추천됩니다. 영문명을 확인하지 못해 다른 항목과 같은 동기일 수 있습니다.") }),
-  four("machine-creature", "기계 피조물 수수께끼", null, "outlaw", ["spt-ko"]),
-  four("hatching-chick", "껍질을 깨는 아기 새 수수께끼", null, "hero", ["spt-ko"]),
+  four("machine-creature", "기계 피조물 수수께끼", null, "outlaw", ["spt-ko"], { acquisition: std4, evidence: ev("official", ["official-standard-monologue", "spt-ko"], listNote) }),
+  four("hatching-chick", "껍질을 깨는 아기 새 수수께끼", null, "hero", ["spt-ko"], { acquisition: std4, evidence: ev("official", ["official-standard-monologue", "spt-ko"], listNote) }),
   m({ id: "red-riding-hood", nameKo: null, nameEn: "The Little Red Riding Hood Mystery", rarity: null, evidence: ev("unverified", ["prydwen-chars"], "벤담용으로 언급됩니다. 등급을 확인하지 못했습니다.") }),
   m({ id: "sleeping-beauty", nameKo: null, nameEn: "The Sleeping Beauty Mystery", rarity: null, evidence: ev("unverified", ["spb-builds"], "그림용으로 한 자료에만 등장합니다.") }),
   m({ id: "snow-white", nameKo: null, nameEn: "The Snow White Mystery", rarity: null, evidence: ev("unverified", ["game8-motives"], "구시아용으로 언급됩니다.") }),
-  m({ id: "shadowed-cult", nameKo: null, nameEn: "The Shadowed Cult Mystery", rarity: 3, evidence: ev("community", ["prydwen-chars"]) }),
+  m({ id: "shadowed-cult", nameKo: "비밀 교단 수수께끼", nameEn: "The Shadowed Cult Mystery", rarity: 3, acquisition: three, evidence: ev("official", ["official-standard-monologue", "prydwen-chars"], "국문·영문 이름은 뜻을 보고 연결했습니다.") }),
+  // 공식 목록에 이름만 실린 동기. 클래스와 효과는 확인되면 채운다.
+  ...([["strange-scales", "낯선 비늘"], ["clever-tricks", "잔머리"], ["withered-pansy", "시든 팬지"], ["thriving-light", "번성하는 빛"], ["fine-stitches", "촘촘한 바늘땀"], ["newborn-festival", "신생 축제"], ["first-madonna", "최초의 성모"], ["festival-drink", "축제의 시원한 음료"], ["seance", "죽은 자의 강령"], ["underground-tube", "지하 관의"], ["hunters-eye", "사냥꾼의 눈"]] as const).map(([id, name]) => four(id, `${name} 수수께끼`, null, null, ["official-standard-monologue"], { acquisition: std4, evidence: ev("official", ["official-standard-monologue"], onlyName) })),
+  ...([["protection", "수호의"], ["coin", "동전의"], ["lead-shot", "납탄의"], ["richness", "농후함의"], ["confusion", "혼란의"], ["heretic", "이단자의"], ["light-speed", "광속의"], ["pincer", "집게발의"], ["sweet-song", "고운 노래의"], ["rich-scent", "풍성한 향의"], ["biting-wind", "칼바람의"], ["scream", "비명의"], ["merit", "공훈의"], ["fortune", "거액의"], ["brokentail", "브로큰테일"], ["cannon-roar", "포성의"], ["treasure-box", "보물함"]] as const).map(([id, name]) => m({ id, nameKo: `${name} 수수께끼`, nameEn: null, rarity: 3, acquisition: three, evidence: ev("official", ["official-standard-monologue"], onlyName) })),
 ];
 
 export const motiveById = new Map(motives.map((x) => [x.id, x]));
