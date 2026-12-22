@@ -117,6 +117,14 @@ export default async function Page({ params }: P) {
 
       <Section title="추천 동기" id="motives">
         <div className="grid gap-6 md:grid-cols-2">{recs("전용 동기가 있다면", c.motives.best)}{recs("전용 동기가 없다면", c.motives.budget)}</div>
+        <div className="mt-5 overflow-x-auto rounded border border-line" role="region" aria-label="전용 동기와 대체 동기 비교" tabIndex={0}>
+          <table className="table w-full min-w-[34rem] text-sm">
+            <caption className="px-4 py-3 text-left font-semibold text-gold">추천 동기 비교 · 수치 검증 상태 포함</caption>
+            <thead><tr><th scope="col">구분</th><th scope="col">동기</th><th scope="col">획득 구분</th><th scope="col">검증 상태</th></tr></thead>
+            <tbody>{[...c.motives.best.map((x) => ({ ...x, group: "우선 추천" })), ...c.motives.budget.map((x) => ({ ...x, group: "저투자 대안" }))].map((rec) => { const m = motiveById.get(rec.id); return m ? <tr key={rec.group + rec.id}><td>{rec.group}</td><td><Link className="link" href={`/motives/${m.id}/`}>{motiveName(m)}</Link></td><td>{m.category === "limited" ? "한정" : m.category === "standard" ? "상설" : m.category === "free" ? "무료" : "확인 중"}</td><td><StatusBadge status={m.evidence.status} /></td></tr> : null; })}</tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-xs text-muted">피해량 증가율과 뽑기 투자 효율은 동일한 조건의 검증된 비교 데이터가 없으면 산출하지 않습니다. 효과와 근거는 동기 상세 페이지에서 확인하세요.</p>
         <EvidenceNote evidence={c.motives.evidence} className="mt-4" />
       </Section>
 
