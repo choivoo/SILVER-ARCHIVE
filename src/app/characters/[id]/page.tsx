@@ -89,6 +89,8 @@ export default async function Page({ params }: P) {
         </div>
       </div>
 
+      <aside aria-label="캐릭터 공략 빠른 이동" className="card mt-8 p-4 sm:p-5"><h2 className="mb-3 text-lg font-semibold text-gold">캐릭터 육성 빠른 이동</h2><div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">{[["skills","스킬 강화"],["motives","전용 동기"],["gear","장비 세팅"],["teams","추천 파티"],["rotation","전투 사이클"]].map(([id,label]) => <a key={id} href={`#${id}`} className="flex min-h-11 items-center justify-center rounded border border-line bg-panel px-3 py-2 text-center text-sm hover:border-gold hover:text-gold">{label}</a>)}</div><p className="mt-3 text-xs text-muted">추천은 투자 수준과 보유 장비에 따라 달라질 수 있으며, 자료의 검증 상태를 함께 확인하세요.</p></aside>
+
       <Section title="한눈에 보는 평가" id="overview">
         <p className="max-w-3xl text-lg">{c.verdict}</p>
         <div className="mt-5 grid gap-6 md:grid-cols-2">
@@ -115,6 +117,14 @@ export default async function Page({ params }: P) {
 
       <Section title="추천 동기" id="motives">
         <div className="grid gap-6 md:grid-cols-2">{recs("전용 동기가 있다면", c.motives.best)}{recs("전용 동기가 없다면", c.motives.budget)}</div>
+        <div className="mt-5 overflow-x-auto rounded border border-line" role="region" aria-label="전용 동기와 대체 동기 비교" tabIndex={0}>
+          <table className="table w-full min-w-[34rem] text-sm">
+            <caption className="px-4 py-3 text-left font-semibold text-gold">추천 동기 비교 · 수치 검증 상태 포함</caption>
+            <thead><tr><th scope="col">구분</th><th scope="col">동기</th><th scope="col">획득 구분</th><th scope="col">검증 상태</th></tr></thead>
+            <tbody>{[...c.motives.best.map((x) => ({ ...x, group: "우선 추천" })), ...c.motives.budget.map((x) => ({ ...x, group: "저투자 대안" }))].map((rec) => { const m = motiveById.get(rec.id); return m ? <tr key={rec.group + rec.id}><td>{rec.group}</td><td><Link className="link" href={`/motives/${m.id}/`}>{motiveName(m)}</Link></td><td>{m.category === "limited" ? "한정" : m.category === "standard" ? "상설" : m.category === "free" ? "무료" : "확인 중"}</td><td><StatusBadge status={m.evidence.status} /></td></tr> : null; })}</tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-xs text-muted">피해량 증가율과 뽑기 투자 효율은 동일한 조건의 검증된 비교 데이터가 없으면 산출하지 않습니다. 효과와 근거는 동기 상세 페이지에서 확인하세요.</p>
         <EvidenceNote evidence={c.motives.evidence} className="mt-4" />
       </Section>
 

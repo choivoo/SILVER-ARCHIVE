@@ -37,7 +37,7 @@ export function DamageCalculator() {
   const top = Math.max(...gains.map((g) => g.gain), 0.0001);
   return (
     <>
-      <Notice tone="warn">커뮤니티가 정리한 공식으로 계산합니다. 공식 발표 공식이 아니며, 스킬 배율은 게임 화면의 값을 직접 넣어야 합니다. 결과는 두 세팅을 비교하는 용도로 쓰세요.</Notice>
+      <Notice tone="warn">이 계산기는 커뮤니티 추정 피해 공식을 사용합니다. 공식 게임 계산식이 아니며, 스킬 배율과 적 방어력은 직접 확인해야 합니다. 표시되는 DPS는 입력한 사이클 시간에 따른 추정치로 실제 전투의 이동·교체·피격 시간을 반영하지 않습니다.</Notice>
       <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_22rem]">
         <div className="space-y-6">
           <div className="max-w-sm"><SelectField label="기초 공격력 불러오기" value={who} onChange={(id) => { setWho(id); const s = characterById.get(id)?.stats; if (s) { setA({ ...a, atk: s.atk }); if (b) setB({ ...b, atk: s.atk }); } }} options={[{ value: "", label: "직접 입력" }, ...withStats.map((c) => ({ value: c.id, label: `${c.nameKo} (80레벨 ${num(c.stats!.atk)})` }))]} hint="동기의 공격력은 빠져 있으니 더해 주세요." /></div>
@@ -50,7 +50,7 @@ export function DamageCalculator() {
           </fieldset>
         </div>
         <aside className="card h-fit p-5 lg:sticky lg:top-24" aria-live="polite">
-          <p className="text-muted">사이클 기대 피해 (추정)</p><p className="text-4xl font-semibold tabular-nums text-gold" data-testid="dpr">{num(Math.round(ra.dpr))}</p>
+          <p className="text-muted">사이클 기대 피해 (비공식 추정)</p><p className="text-4xl font-semibold tabular-nums text-gold" data-testid="dpr">{num(Math.round(ra.dpr))}</p>
           {ra.dps !== null && <p className="text-lg">초당 {num(Math.round(ra.dps))}</p>}
           {rb && <p className="mt-3 border-t border-line pt-3">세팅 B <strong>{num(Math.round(rb.dpr))}</strong><br /><span className={rb.dpr >= ra.dpr ? "text-ok" : "text-bad"}>{ra.dpr > 0 ? `A보다 ${pct(Math.abs(rb.dpr / ra.dpr - 1))} ${rb.dpr >= ra.dpr ? "높음" : "낮음"}` : "비교 불가"}</span></p>}
           <dl className="mt-4 space-y-1 border-t border-line pt-4 text-sm"><div className="flex justify-between"><dt className="text-muted">첫 공격, 치명타 없음</dt><dd className="tabular-nums">{num(Math.round(one.normal))}</dd></div><div className="flex justify-between"><dt className="text-muted">첫 공격, 치명타</dt><dd className="tabular-nums">{num(Math.round(one.crit))}</dd></div></dl>

@@ -52,6 +52,26 @@ export default function Home() {
         </div>
       </section>
 
+      <nav aria-label="실버 아카이브 핵심 도구 바로가기" className="mt-7" >
+        <h2 className="mb-3 text-lg font-semibold text-gold">빠른 공략 도구</h2>
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+          {([
+            ["/characters/", "캐릭터 도감", "육성·장비 비교"],
+            ["/teams/recommend/", "파티 추천", "보유 캐릭터 기준"],
+            ["/tools/damage/", "피해량 계산", "버프·내성 분석"],
+            ["/tools/gacha/", "뽑기 계산", "확률·천장 확인"],
+            ["/map/", "탐험 지도", "수집 진행도"],
+            ["/guides/", "초보자 공략", "성장·전투 가이드"],
+          ] as const).map(([href, title, desc]) => (
+            <li key={href}><Link href={href} className="card group flex min-h-28 flex-col justify-center gap-1 p-4 hover:border-gold focus-visible:outline-gold">
+              <span className="font-semibold text-text group-hover:text-gold">{title}</span>
+              <span className="text-xs text-muted">{desc}</span>
+              <ArrowRight size={16} className="mt-1 text-gold" aria-hidden />
+            </Link></li>
+          ))}
+        </ul>
+      </nav>
+
       <Section title="처음 왔다면" id="start" action={more("/guides/", "모든 공략")}>
         <ol className="grid gap-px overflow-hidden rounded border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {["first-day", "no-reroll", "combat-basics", "resources"].map((slug) => {
