@@ -17,6 +17,7 @@ export function TeamRecommend() {
   const mounted = useMounted();
   const owned = useMemo(() => (mounted ? data.ownedCharacters : []), [mounted, data.ownedCharacters]);
   const [lead, setLead] = useState("");
+  const [showMethod, setShowMethod] = useState(false);
   const [style, setStyle] = useState<RecommendInput["playstyle"]>("any");
   const [invest, setInvest] = useState<RecommendInput["investment"]>("f2p");
   const [enemy, setEnemy] = useState("");
@@ -38,6 +39,8 @@ export function TeamRecommend() {
         </div>
       </Section>
       <Section title="3. 추천 파티" id="result">
+        <button type="button" aria-expanded={showMethod} onClick={() => setShowMethod((v) => !v)} className="mb-4 min-h-11 rounded border border-line px-4 text-sm text-gold hover:border-gold">{showMethod ? "추천 기준 접기" : "추천 기준 자세히 보기"}</button>
+        {showMethod && <div className="card mb-4 p-4 text-sm"><h3 className="font-semibold text-gold">추천 방식과 한계</h3><p className="mt-2 text-muted">보유 캐릭터와 선택한 중심 캐릭터, 역할 조합, 플레이 방식, 투자 수준, 보스 내성을 기반으로 후보를 정렬합니다. AI 언어 모델이 아닌 규칙 기반 추천이며 실측 DPS, 클리어 시간 또는 승률을 예측하지 않습니다.</p><p className="mt-2 text-muted">전용 동기 및 장비 보유 상태가 정확하지 않으면 결과도 달라질 수 있습니다. 상세 팀 페이지에서 사이클과 출처를 함께 확인하세요.</p></div>}
         <div aria-live="polite">
           {usable.length < 4 ? <p className="card p-6 text-muted">보유 캐릭터를 4명 이상 골라 주세요. 지금은 {usable.length}명입니다.</p>
             : results.length === 0 ? <p className="card p-6 text-muted">조건에 맞는 편성이 없습니다. 딜러를 추가하거나 플레이 방식을 ‘상관없음’으로 바꿔 보세요.</p>
